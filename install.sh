@@ -16,7 +16,7 @@ panel_hash=572aacdf896e2dbce3df4c42f055e77a1e419598b224b7d6ebf3bf41462af8cf
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 usage() {
   cat <<'HELP'
-BABA HOST installer
+TheRynzo installer
   bash install.sh         # Open the 6-option menu
   bash install.sh panel   # Official Panel only
   bash install.sh wings   # Official Wings
@@ -53,10 +53,10 @@ case "$mode" in
   verify)
     cd "$base"
     sha256sum --check --quiet PACKAGE.sha256
-    theme_work="$(mktemp -d /var/tmp/baba-theme-verify.XXXXXXXX)"
+    theme_work="$(mktemp -d /var/tmp/therynzo-theme-verify.XXXXXXXX)"
     trap 'rm -rf -- "$theme_work"' EXIT
-    tar -xzf "$base/Theme-By-Baba-1.4.0.tar.gz" -C "$theme_work"
-    php "$theme_work/Theme-By-Baba-1.4.0/verify.php" "${2:-$panel}"
+    tar -xzf "$base/Theme-By-TheRynzo-1.4.0.tar.gz" -C "$theme_work"
+    php "$theme_work/Theme-By-TheRynzo-1.4.0/verify.php" "${2:-$panel}"
     exit 0
     ;;
   fresh|panel) [[ $# -eq 1 ]] || die 'This mode takes no arguments; prompts collect settings.'; [[ "$mode" != fresh ]] || with_theme=1 ;;
@@ -83,7 +83,7 @@ if [[ -d /etc/nginx/sites-enabled ]]; then
 fi
 [[ -t 0 ]] || die 'Run from an interactive terminal (download the script first, do not pipe into bash).'
 printf 'Install official Pterodactyl %s on this fresh VPS.\n' "$version"
-[[ $with_theme -eq 0 ]] || printf 'BABA HOST theme will be installed afterwards.\n'
+[[ $with_theme -eq 0 ]] || printf 'TheRynzo theme will be installed afterwards.\n'
 read -r -p 'Panel domain (example panel.example.com): ' domain
 domain="${domain,,}"
 [[ ${#domain} -le 253 && "$domain" =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$ ]] || die 'Enter a domain only, without http://, paths or spaces.'
@@ -101,10 +101,10 @@ read -r -p 'Type INSTALL to begin the selected installation: ' confirm
 [[ "$confirm" == INSTALL ]] || die 'Cancelled.'
 cd "$base"
 sha256sum --check --quiet PACKAGE.sha256
-theme_work="$(mktemp -d /var/tmp/baba-theme-preflight.XXXXXXXX)"
+theme_work="$(mktemp -d /var/tmp/therynzo-theme-preflight.XXXXXXXX)"
 trap 'rm -rf -- "$theme_work"' EXIT
-tar -xzf "$base/Theme-By-Baba-1.4.0.tar.gz" -C "$theme_work"
-theme_dir="$theme_work/Theme-By-Baba-1.4.0"
+tar -xzf "$base/Theme-By-TheRynzo-1.4.0.tar.gz" -C "$theme_work"
+theme_dir="$theme_work/Theme-By-TheRynzo-1.4.0"
 ui_stage "1 / 6  System dependencies"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
@@ -204,7 +204,7 @@ ui_stage "6 / 6  Application and service verification"
 systemctl is-active --quiet nginx mariadb redis-server "php$php_version-fpm" pteroq
 http_code="$(curl --silent --show-error --output "$work/login.html" --write-out '%{http_code}' --resolve "$domain:80:127.0.0.1" --resolve "$domain:443:127.0.0.1" "$scheme://$domain/auth/login")"
 [[ "$http_code" == 200 ]] || die "Login HTTP check failed: $http_code"
-if [[ $with_theme -eq 1 ]]; then grep -q 'BABA HOST' "$work/login.html" || die 'Rendered branding check failed.'; fi
+if [[ $with_theme -eq 1 ]]; then grep -q 'TheRynzo' "$work/login.html" || die 'Rendered branding check failed.'; fi
 trap - ERR
 printf '\nPanel installed; origin checks passed: %s://%s\nAdmin: %s\n' "$scheme" "$domain" "$email"
 if ! check_public_panel "$scheme://$domain"; then

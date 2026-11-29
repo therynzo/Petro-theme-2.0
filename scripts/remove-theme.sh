@@ -9,7 +9,7 @@ panel="$(realpath -e -- "${1:-/var/www/pterodactyl}")"
 [[ -f "$panel/artisan" ]] || { echo 'Panel not found.' >&2; exit 1; }
 shopt -s nullglob
 backups=()
-for backup in /var/backups/theme-by-baba-*; do
+for backup in /var/backups/theme-by-therynzo-* /var/backups/theme-by-baba-*; do
   [[ -d "$backup" && -f "$backup/panel-path.txt" && -f "$backup/restore.sh" && -f "$backup/original-files.tar.gz" ]] || continue
   saved="$(realpath -m -- "$(cat "$backup/panel-path.txt")")"
   [[ "$saved" == "$panel" ]] && backups+=("$backup")

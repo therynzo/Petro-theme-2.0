@@ -6,4 +6,4 @@
 node_modules/
 vendor/
 # The archive is the portable payload. Avoid committing a duplicate extracted tree.
-/Theme-By-Baba-1.4.0/
+/Theme-By-TheRynzo-1.4.0/

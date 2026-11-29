@@ -1,16 +1,18 @@
 <div align="center">
 
-<img src="assets/baba-host-banner.gif" alt="BABA HOST — Your panel. Your identity. One menu with six setup options." width="100%" />
+<img src="assets/therynzo-logo.png" alt="TheRynzo logo" width="96" />
+
+<img src="assets/therynzo-banner.gif" alt="TheRynzo — Your panel. Your identity. One menu with six setup options." width="100%" />
 
 **A clean setup. A familiar panel. A look of your own.**
 
-Official Pterodactyl Panel and Wings. Custom BABA HOST theme. One simple menu.
+Official Pterodactyl Panel and Wings. Custom TheRynzo theme. One simple menu.
 
-[![Installer checks](https://github.com/ahirwarprashant8595-dotcom/Petro-theme-By-Baba/actions/workflows/verify.yml/badge.svg)](https://github.com/ahirwarprashant8595-dotcom/Petro-theme-By-Baba/actions/workflows/verify.yml)
-![Panel](https://img.shields.io/badge/Panel-1.15.2-7f50f2?style=flat-square&labelColor=17151d)
-![Wings](https://img.shields.io/badge/Wings-1.13.4-7f50f2?style=flat-square&labelColor=17151d)
+[![Installer checks](https://github.com/therynzo/Petro-theme-2.0/actions/workflows/verify.yml/badge.svg)](https://github.com/therynzo/Petro-theme-2.0/actions/workflows/verify.yml)
+![Panel](https://img.shields.io/badge/Panel-1.15.2-ff5e00?style=flat-square&labelColor=17151d)
+![Wings](https://img.shields.io/badge/Wings-1.13.4-ff5e00?style=flat-square&labelColor=17151d)
 
-<a href="https://discord.gg/babahost"><img src="assets/community.svg" alt="BABA HOST — Join the community" width="260" /></a>
+<a href="https://discord.gg/babahost"><img src="assets/community.svg" alt="TheRynzo — Join the community" width="260" /></a>
 <a href="https://discord.gg/E2qctRDZm"><img src="assets/support.svg" alt="Support server — Get help with setup" width="260" /></a>
 
 [Fresh VPS](#fresh-vps-panel--theme) · [Existing panel](#existing-panel-theme-only) · [Menu](#interactive-menu) · [Wings](#connect-wings) · [Help](#troubleshooting)
@@ -19,15 +21,15 @@ Official Pterodactyl Panel and Wings. Custom BABA HOST theme. One simple menu.
 
 ---
 
-Install Pterodactyl **1.15.2** with BABA HOST, or apply only the theme to an existing compatible panel. Theme snapshot: **5 November 2026**. This community installer is independent of the Pterodactyl project.
+Install Pterodactyl **1.15.2** with TheRynzo, or apply only the theme to an existing compatible panel. Theme snapshot: **5 November 2026**. This community installer is independent of the Pterodactyl project.
 
 ## Interactive menu
 
-<img src="assets/terminal-preview.gif" alt="Animated preview of the six-option BABA HOST terminal menu" width="100%" />
+<img src="assets/terminal-preview.gif" alt="Animated preview of the six-option TheRynzo terminal menu" width="100%" />
 
 *Menu preview. Real installation progress follows the commands actually running.*
 
-Purple terminal styling, a brief welcome reveal and live activity indicators make the installer easier to follow. Installation stages stay visible, and failures keep their error output. Piped output uses plain text.
+Orange terminal styling, a brief welcome reveal and live activity indicators make the installer easier to follow. Installation stages stay visible, and failures keep their error output. Piped output uses plain text.
 
 Run without arguments:
 
@@ -38,7 +40,7 @@ bash install.sh
 Prefer a static terminal? Disable motion, or colours and motion together:
 
 ```bash
-BABA_MOTION=0 bash install.sh
+THERYNZO_MOTION=0 bash install.sh
 ```
 
 ```bash
@@ -49,10 +51,10 @@ NO_COLOR=1 bash install.sh
 |:---:|---|---|
 | **1** | **Install Panel** | Official Panel 1.15.2 with its default interface. |
 | **2** | **Install Wings** | Official Wings 1.13.4; Docker is installed if missing. |
-| **3** | **Install Theme** | Add BABA HOST to an existing compatible panel. |
+| **3** | **Install Theme** | Add TheRynzo to an existing compatible panel. |
 | **4** | **Remove Theme** | Select a saved backup and restore the previous appearance. |
 | **5** | **Exit** | Leave without starting an installation. |
-| **6** | **Install Panel + Theme** | Set up the panel and BABA HOST together. |
+| **6** | **Install Panel + Theme** | Set up the panel and TheRynzo together. |
 
 Wings requires node YAML generated from your own panel and the correct certificates. Provide a local YAML file during installation, or configure it afterwards. Without configuration, only the binary and service are installed; it is not falsely reported as connected. Existing Wings binaries/services are not overwritten. Downloaded official binaries are checked against pinned SHA-256 values.
 
@@ -77,13 +79,13 @@ apt-get install -y git
 **Step 2 — Download the installer**
 
 ```bash
-git clone https://github.com/ahirwarprashant8595-dotcom/Petro-theme-By-Baba.git
+git clone https://github.com/therynzo/Petro-theme-2.0.git
 ```
 
 **Step 3 — Open its folder**
 
 ```bash
-cd Petro-theme-By-Baba
+cd Petro-theme-2.0
 ```
 
 **Step 4 — Open the animated menu**
@@ -105,7 +107,7 @@ git pull --ff-only
 bash install.sh
 ```
 
-Fresh mode refuses an existing panel, existing BABA Panel service configuration, other NGINX sites or an existing `baba_panel` database/user. A failed installation leaves partial files for inspection rather than deleting data. It does not automatically roll back OS packages, database creation or certificates; do not rerun over a partial installation without reviewing it.
+Fresh mode refuses an existing panel, existing panel service configuration, other NGINX sites or an existing `baba_panel` database/user. A failed installation leaves partial files for inspection rather than deleting data. It does not automatically roll back OS packages, database creation or certificates; do not rerun over a partial installation without reviewing it.
 
 **Wings is option 2.** To host game servers, create/configure your node, allocations and Eggs and supply its node configuration to Wings. The installer cannot generate your node configuration without your panel credentials. Configure SMTP in Administration > Settings; until then mail is logged locally. DNS, firewall and any reverse proxy must be configured correctly. Telemetry is disabled by default.
 
@@ -118,13 +120,13 @@ For an already working **Pterodactyl 1.15.2** panel, run these separately. Skip 
 **Step 1 — Download**
 
 ```bash
-git clone https://github.com/ahirwarprashant8595-dotcom/Petro-theme-By-Baba.git
+git clone https://github.com/therynzo/Petro-theme-2.0.git
 ```
 
 **Step 2 — Open the installer folder**
 
 ```bash
-cd Petro-theme-By-Baba
+cd Petro-theme-2.0
 ```
 
 **Step 3 — Check compatibility without changing the panel**
@@ -145,11 +147,11 @@ bash install.sh theme /var/www/pterodactyl
 bash install.sh verify /var/www/pterodactyl
 ```
 
-Use `--keep-branding` instead of `--check` to retain target panel theme settings. Otherwise BABA HOST branding is applied. Source and compiled frontend are included, so Node/Yarn is not required to apply the theme. No accounts, server files, node settings, `.env`, credentials or database dumps are distributed.
+Use `--keep-branding` instead of `--check` to retain target panel theme settings. Otherwise TheRynzo branding is applied. Source and compiled frontend are included, so Node/Yarn is not required to apply the theme. No accounts, server files, node settings, `.env`, credentials or database dumps are distributed.
 
 Open **Administration → Edit Theme** to manage colours, branding and artwork. Refresh your browser with `Ctrl+Shift+R` after installation.
 
-Theme installation backs up overwritten files/settings to `/var/backups/theme-by-baba-*`, applies the additive Egg artwork migration, refreshes caches and runs verification. It preserves existing panel accounts and servers. Review other custom modifications before applying a theme overlay.
+Theme installation backs up overwritten files/settings to `/var/backups/theme-by-therynzo-*`, applies the additive Egg artwork migration, refreshes caches and runs verification. It preserves existing panel accounts and servers. Review other custom modifications before applying a theme overlay.
 
 ## Connect Wings
 
@@ -179,7 +181,7 @@ bash install.sh verify /var/www/pterodactyl
 For theme rollback, use the exact backup path printed by installation:
 
 ```bash
-bash /var/backups/theme-by-baba-XXXXXXXX/restore.sh /var/backups/theme-by-baba-XXXXXXXX
+bash /var/backups/theme-by-therynzo-XXXXXXXX/restore.sh /var/backups/theme-by-therynzo-XXXXXXXX
 ```
 
 The additive Egg artwork database columns remain after theme rollback. Back up your panel `.env` and database securely as well. Theme rollback is not a fresh-panel uninstall.
@@ -188,7 +190,7 @@ Administration > Edit Theme manages branding. Optional runtime Egg definitions a
 
 ## Package / tests
 
-`Theme-By-Baba-1.4.0.tar.gz` contains theme source, built assets, configuration, theme installer/restore script and upstream license notices. `PACKAGE.sha256` covers the archive and installer helpers. `UPSTREAM.json` records the pinned official Panel release and checksum.
+`Theme-By-TheRynzo-1.4.0.tar.gz` contains theme source, built assets, configuration, theme installer/restore script and upstream license notices. `PACKAGE.sha256` covers the archive and installer helpers. `UPSTREAM.json` records the pinned official Panel release and checksum.
 
 ```bash
 bash tests/check-package.sh
@@ -266,7 +268,7 @@ Configure SMTP in Administration → Settings. Fresh installations log mail loca
 
 ## Community and support
 
-**BABA HOST:** [discord.gg/babahost](https://discord.gg/babahost)  
+**Community:** [discord.gg/babahost](https://discord.gg/babahost)  
 **Installer support:** [discord.gg/E2qctRDZm](https://discord.gg/E2qctRDZm)
 
 Include your OS, selected option and error when asking for help. Remove passwords, node tokens and private configuration from anything you share.
@@ -275,7 +277,7 @@ Include your OS, selected option and error when asking for help. Remove password
 
 <div align="center">
 
-**BABA HOST · Made for your next server.**
+**TheRynzo · Made for your next server.**
 
 [Community](https://discord.gg/babahost) · [Support](https://discord.gg/E2qctRDZm) · [Notices](NOTICE.md) · [Pinned versions](UPSTREAM.json)
 

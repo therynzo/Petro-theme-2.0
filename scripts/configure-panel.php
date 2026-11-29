@@ -13,7 +13,7 @@ if ($action === 'environment') {
         'DB_DATABASE'=>'baba_panel', 'DB_USERNAME'=>'baba_panel', 'DB_PASSWORD'=>getenv('BABA_DB_PASSWORD'),
         'CACHE_DRIVER'=>'redis', 'SESSION_DRIVER'=>'redis', 'QUEUE_CONNECTION'=>'redis',
         'REDIS_HOST'=>'127.0.0.1', 'REDIS_PASSWORD'=>'null', 'REDIS_PORT'=>'6379',
-        'MAIL_MAILER'=>'log', 'MAIL_FROM_ADDRESS'=>getenv('BABA_EMAIL'), 'MAIL_FROM_NAME'=>'BABA HOST',
+        'MAIL_MAILER'=>'log', 'MAIL_FROM_ADDRESS'=>getenv('BABA_EMAIL'), 'MAIL_FROM_NAME'=>'TheRynzo',
         'APP_TELEMETRY_ENABLED'=>'false',
     ];
     if (!in_array($values['APP_TIMEZONE'], DateTimeZone::listIdentifiers(), true)) throw new RuntimeException('Invalid timezone');

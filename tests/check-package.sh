@@ -16,8 +16,8 @@ php -l tests/preview-headers.php
 python3 tests/configuration.py
 temp="$(mktemp -d)"
 trap 'rm -rf -- "$temp"' EXIT
-tar -xzf Theme-By-Baba-1.4.0.tar.gz -C "$temp"
-cd "$temp/Theme-By-Baba-1.4.0"
+tar -xzf Theme-By-TheRynzo-1.4.0.tar.gz -C "$temp"
+cd "$temp/Theme-By-TheRynzo-1.4.0"
 sha256sum --check --quiet SHA256SUMS
 bash -n install.sh restore.sh
 php -l settings.php
