@@ -126,7 +126,9 @@ composer_expected="$(curl --fail --silent --show-error https://composer.github.i
 mkdir -p "$panel"
 tar -xzf "$work/panel.tar.gz" -C "$panel"
 cd "$panel"
-COMPOSER_ALLOW_SUPERUSER=1 "$phpbin" "$work/composer" install --no-dev --optimize-autoloader --no-interaction
+# Composer hooks boot the panel before .env exists. A throwaway key keeps them from failing;
+# the real key is generated into .env by key:generate below.
+APP_KEY="base64:$(openssl rand -base64 32)" COMPOSER_ALLOW_SUPERUSER=1 "$phpbin" "$work/composer" install --no-dev --optimize-autoloader --no-interaction
 ui_stage "3 / 6  Database and administrator"
 systemctl enable --now mariadb redis-server "php$php_version-fpm" cron
 [[ "$(mariadb -Nse "SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name='baba_panel'")" == 0 ]] || die 'baba_panel database already exists; refusing to reuse it.'
